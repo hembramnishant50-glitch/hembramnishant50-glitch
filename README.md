@@ -18,7 +18,6 @@
 |:---:|:---:|
 | 🎓 Class | Student |
 | 🧠 Passion | Linux, dotfiles, Omarchy theming |
-| 📖 Currently Studying | Android Development |
 | 🎨 Signature Style | Pastel, glassy, rounded — always dark mode |
 | ⚔️ Weapon of Choice | Hyprland + a *very* over-engineered dotfiles repo |
 | 💭 Quote | *"if it's not rounded and dark, is it even a rice?"* |
