@@ -1,102 +1,111 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:cba6f7,100:fab387&height=220&section=header&text=Hi%20there,%20I'm%20Nishant%20👋&fontSize=42&fontColor=11111b&animation=fadeIn&fontAlignY=35&desc=Android%20Developer%20%7C%20FOSS%20Enthusiast%20%7C%20Ricer&descAlignY=55&descSize=18" width="100%"/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=800&color=CBA6F7&center=true&vCenter=true&width=650&lines=Building+FOSS+Android+apps+with+Kotlin+%2B+Compose;Crafting+Hyprland+%2F+Omarchy+themes+%F0%9F%8E%A8;Catppuccin+everything+%F0%9F%8C%99;F-Droid+%3E+Play+Store" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=26&duration=2800&pause=1000&color=CBA6F7&center=true&vCenter=true&width=600&lines=hembramnishant50-glitch;Linux+%2B+Omarchy+ricer;dotfiles+tinkerer;CS+student" alt="Typing SVG" />
 
 </div>
 
 <br/>
 
-## 🧑‍💻 About Me
+```
 
-- 🔭 Currently building a **fully FOSS Android messaging app** — a privacy-respecting Google Messages replacement
-- 🛠️ Built with **Kotlin, Jetpack Compose, MVVM, Hilt, Room, Coroutines/Flow & WorkManager**
-- 📦 Targeting **F-Droid** distribution — no unnecessary permissions, no proprietary bits
-- 🎨 Default theme is always **Catppuccin Mocha** — glassy, rounded, dark-first design
-- 🐧 Ricing Hyprland / Omarchy on the side — soft geometry, high-radius borders, warm palettes
-- ⚡ Fun fact: RCS is *intentionally* out of scope — not fighting Google's proprietary Jibe network
+ ██████╗ ███╗   ███╗ █████╗ ██████╗  ██████╗██╗  ██╗██╗   ██╗
+██╔═══██╗████╗ ████║██╔══██╗██╔══██╗██╔════╝██║  ██║╚██╗ ██╔╝
+██║   ██║██╔████╔██║███████║██████╔╝██║     ███████║ ╚████╔╝
+██║   ██║██║╚██╔╝██║██╔══██║██╔══██╗██║     ██╔══██║  ╚██╔╝
+╚██████╔╝██║ ╚═╝ ██║██║  ██║██║  ██║╚██████╗██║  ██║   ██║
+ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝   ╚═╝
+
+```
+
+<div align="center">
+  <sub>Uptime: still a student &nbsp;•&nbsp; Shell: probably fish &nbsp;•&nbsp; WM: Hyprland &nbsp;•&nbsp; Theme: Catppuccin</sub>
+</div>
 
 <br/>
 
-## 🧰 Tech Stack
+## whoami
+
+```yaml
+name:      Nishant
+status:    student
+loves:     Linux, dotfiles, Omarchy theming
+currently: learning Android development
+motto:     "if it's not rounded and dark, is it even a rice?"
+```
+
+I spend more time tweaking my Hyprland config than actually using it — and I wouldn't have it any other way. Omarchy is my daily driver, and I build themes for it whenever an idea (or a color palette) won't leave me alone.
+
+<br/>
+
+## 🐧 daily driver
 
 <div align="center">
 
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Room](https://img.shields.io/badge/Room-6DB33F?style=for-the-badge&logo=sqlite&logoColor=white)
-![Hilt](https://img.shields.io/badge/Hilt-FCC624?style=for-the-badge&logo=dagger&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Linux](https://img.shields.io/badge/Arch%20Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=wayland&logoColor=black)
-![F-Droid](https://img.shields.io/badge/F--Droid-1976D2?style=for-the-badge&logo=f-droid&logoColor=white)
+![Arch Linux](https://img.shields.io/badge/Arch%20Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=white)
+![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=flat-square&logo=wayland&logoColor=black)
+![Omarchy](https://img.shields.io/badge/Omarchy-CBA6F7?style=flat-square&logo=linux&logoColor=black)
+![Waybar](https://img.shields.io/badge/Waybar-F5C2E7?style=flat-square&logo=waybar&logoColor=black)
+![Neovim](https://img.shields.io/badge/Neovim-89DCEB?style=flat-square&logo=neovim&logoColor=black)
+![Fish Shell](https://img.shields.io/badge/Fish%20Shell-A6E3A1?style=flat-square&logo=fishshell&logoColor=black)
+![Kitty](https://img.shields.io/badge/Kitty-FAB387?style=flat-square&logo=gnu-bash&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F38BA8?style=flat-square&logo=git&logoColor=black)
 
 </div>
 
 <br/>
 
-## 🚀 Featured Projects
+## 🎨 omarchy themes I've built
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<details open>
+<summary><b>🌙 omarchy-coppernight-theme</b> — 夜 Copper Night, the last rice you'll ever need</summary>
+<br/>
 
-### 💬 FOSS Messaging App
-A ground-up, privacy-first Google Messages replacement for Android.
+OLED-friendly `#11111b` base with warm Copper `#fab387` accents on active windows and soft Mauve `#cba6f7` on inactive ones. Full Tokyo Night–inspired suite across Hyprland, Waybar, Hyprlock, Alacritty, Ghostty, Foot, Kitty, Fish, Helix, Fastfetch, CAVA, and Vencord.
 
-- Kotlin · Compose · MVVM · Hilt · Room
-- Catppuccin Mocha dark theme, glassy/rounded UI
-- Fully toggleable gesture system
-- Strict no-unnecessary-permissions policy
-- Built for **F-Droid**
+**[→ view repo](https://github.com/hembramnishant50-glitch/omarchy-coppernight-theme)**
 
-</td>
-<td width="50%" valign="top">
+</details>
 
-### 🌆 [omarchy-coppernight-theme](https://github.com/hembramnishant50-glitch/omarchy-coppernight-theme)
-夜 Copper Night — the last Omarchy rice you'll ever need.
+<details>
+<summary><b>💜 omarchy-lavender-theme</b> — soft purple rice for Omarchy</summary>
+<br/>
 
-- Hyprland · Waybar · Hyprlock · Tokyo Night base
-- OLED-friendly `#11111b` background, Copper `#fab387` accents
-- Fish, Helix, Fastfetch, CAVA, Vencord support
-- 16px rounding, layered blur & shadow tuning
+A gentle, lavender-toned theme for Hyprland/Omarchy setups — built for a calmer, pastel take on the usual dark ricing aesthetic.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+**[→ view repo](https://github.com/hembramnishant50-glitch/omarchy-lavender-theme)**
 
-### 🟣 [omarchy-macchiato-core-theme](https://github.com/hembramnishant50-glitch/omarchy-macchiato-core-theme)
-A solid-state, high-performance Catppuccin Macchiato theme for Omarchy Linux.
+</details>
 
-- Full Waybar + Rofi (Wayland) config
-- Papirus-Dark + Violet folder icon set
-- Catppuccin Mocha Mauve cursor theme
+<details>
+<summary><b>🟣 omarchy-macchiato-core-theme</b> — solid-state Catppuccin Macchiato</summary>
+<br/>
 
-</td>
-<td width="50%" valign="top">
+A high-performance, zero-transparency Catppuccin Macchiato theme with a full-width Waybar (signature Lavender `#c29df2` underline, pill-style workspace modules), Rofi (Wayland) launcher config, Papirus-Dark + Violet folder icons, and Catppuccin Mocha Mauve cursors.
 
-### 🔘 [omarchy-radius](https://github.com/hembramnishant50-glitch/omarchy-radius)
-A premium, modern Hyprland theme centered on soft geometry and high-radius borders.
+**[→ view repo](https://github.com/hembramnishant50-glitch/omarchy-macchiato-core-theme)**
 
-- Warm, atmospheric color palette
-- Custom Hyprlock configuration
-- Easy `omarchy-theme-install` setup
+</details>
 
-</td>
-</tr>
-</table>
+<details>
+<summary><b>🖤 omarchy-cherry-noir-theme</b> — dark, moody, cherry-accented rice</summary>
+<br/>
+
+A dark noir-styled Omarchy theme with deep blacks and cherry-red accents, built for late-night terminal sessions.
+
+**[→ view repo](https://github.com/hembramnishant50-glitch/omarchy-cherry-noir-theme)**
+
+</details>
 
 <br/>
 
-## 📊 GitHub Stats
+## 📊 stats
 
 <div align="center">
 
 <img height="165" src="https://github-readme-stats.vercel.app/api?username=hembramnishant50-glitch&show_icons=true&theme=catppuccin_mocha&hide_border=true&count_private=true"/>
 <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=hembramnishant50-glitch&layout=compact&theme=catppuccin_mocha&hide_border=true"/>
+
+<br/>
 
 <img src="https://github-readme-streak-stats.herokuapp.com/?user=hembramnishant50-glitch&theme=catppuccin-mocha&hide_border=true" alt="streak stats"/>
 
@@ -104,16 +113,12 @@ A premium, modern Hyprland theme centered on soft geometry and high-radius borde
 
 <br/>
 
-## 🌐 Connect
+## 📡 find me
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hembramnishant50-glitch)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/hembramnishant50-glitch)
 
-</div>
+<sub>⭐️ from a corner of a dotfiles repo, probably at 2am</sub>
 
-<br/>
-
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:fab387,100:cba6f7&height=120&section=footer"/>
 </div>
