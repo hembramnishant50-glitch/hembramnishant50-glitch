@@ -103,11 +103,6 @@ A noir-styled Omarchy theme — deep blacks with cherry-red accents, built for l
 
 <br/>
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=transparent&color=auto&height=30&section=divider&text=stats%20%26%20progress&fontSize=16&fontColor=cba6f7&animation=fadeIn" width="60%"/>
-</div>
-
-## 📡 Find Me
 
 <div align="center">
 
@@ -121,7 +116,7 @@ A noir-styled Omarchy theme — deep blacks with cherry-red accents, built for l
 
 </div>
 
-<img src="./sakura-petals.svg" width="100%"/>
+
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:89dceb,50:cba6f7,100:f5c2e7&height=150&section=footer"/>
