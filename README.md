@@ -103,6 +103,34 @@ A noir-styled Omarchy theme — deep blacks with cherry-red accents, built for l
 
 <br/>
 
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=transparent&color=auto&height=30&section=divider&text=stats%20%26%20progress&fontSize=16&fontColor=cba6f7&animation=fadeIn" width="60%"/>
+</div>
+
+## 📊 Stats & Progress
+
+<div align="center">
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=hembramnishant50-glitch&show_icons=true&theme=catppuccin_mocha&hide_border=true&count_private=true&bg_color=00000000"/>
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=hembramnishant50-glitch&layout=compact&theme=catppuccin_mocha&hide_border=true&bg_color=00000000"/>
+
+<br/>
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=hembramnishant50-glitch&theme=catppuccin-mocha&hide_border=true&background=00000000" alt="streak stats"/>
+
+<br/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=hembramnishant50-glitch&theme=react-dark&bg_color=00000000&color=cba6f7&line=f5c2e7&point=89dceb&hide_border=true" width="100%"/>
+
+</div>
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=transparent&color=auto&height=30&section=divider&text=find%20me&fontSize=16&fontColor=cba6f7&animation=fadeIn" width="60%"/>
+</div>
+
+## 📡 Find Me
 
 <div align="center">
 
@@ -116,7 +144,7 @@ A noir-styled Omarchy theme — deep blacks with cherry-red accents, built for l
 
 </div>
 
-
+<img src="./sakura-petals.svg" width="100%"/>
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:89dceb,50:cba6f7,100:f5c2e7&height=150&section=footer"/>
