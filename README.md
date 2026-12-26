@@ -1,17 +1,29 @@
 <div align="center">
 
 <!-- HERO BANNER -->
-<img src="./assets/hero-banner.svg" alt="Nishant — Anime Twilight Shrine Banner" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Nishant — Itachi Uchiha Blood Moon Banner" width="100%" />
 
-<!-- DRIFTING SAKURA STREAM -->
-<img src="./assets/sakura-stream.svg" alt="Drifting Sakura Petals" width="100%" />
+<!-- DRIFTING CRIMSON FEATHERS -->
+<img src="./assets/sakura-stream.svg" alt="Drifting Crimson Crow Feathers and Embers" width="100%" />
 
 <!-- CHARACTER SHEET -->
 <img src="./assets/divider-sheet.svg" alt="Character Sheet" width="100%" />
 <br/>
-<img src="./assets/player-card.svg" alt="Nishant Anime Character Sheet" width="100%" />
 
-<br/><br/>
+<table>
+  <tr>
+    <td align="center" valign="middle" width="28%">
+      <a href="./assets/itachi-pfp.gif">
+        <img src="./assets/itachi-pfp.gif" alt="Itachi Uchiha Animated Sharingan Profile Pic" width="250" />
+      </a>
+    </td>
+    <td align="center" valign="middle" width="72%">
+      <img src="./assets/player-card.svg" alt="Nishant Shinobi Character Sheet" width="100%" />
+    </td>
+  </tr>
+</table>
+
+<br/>
 
 <!-- LOADOUT & TECH -->
 <img src="./assets/divider-loadout.svg" alt="Loadout and Tech" width="100%" />
@@ -81,17 +93,17 @@
 
 <br/>
 
-<!-- ANIME STATS -->
-<img src="./assets/divider-stats.svg" alt="Anime Stats" width="100%" />
+<!-- SHINOBI STATS -->
+<img src="./assets/divider-stats.svg" alt="Shinobi Stats" width="100%" />
 <br/>
-<img src="./assets/stats-hud.svg" alt="GitHub Anime Stats and Sakura Contribution Garden" width="100%" />
+<img src="./assets/stats-hud.svg" alt="GitHub Shinobi Stats and Tsukuyomi Contribution Grid" width="100%" />
 
-<!-- DRIFTING SAKURA STREAM -->
-<img src="./assets/sakura-stream.svg" alt="Drifting Sakura Petals" width="100%" />
+<!-- DRIFTING CRIMSON FEATHERS -->
+<img src="./assets/sakura-stream.svg" alt="Drifting Crimson Crow Feathers and Embers" width="100%" />
 
 <!-- FOOTER -->
-<img src="./assets/footer.svg" alt="Thanks for Visiting — Anime Lakeside Lanterns" width="100%" />
+<img src="./assets/footer.svg" alt="Thanks for Visiting — Uchiha Blood Moon" width="100%" />
 
-<sub>All animated anime SVG artwork &amp; live GitHub stats are auto-generated directly inside this repo by <code>scripts/generate_assets.py</code>.</sub>
+<sub>Animated Itachi Uchiha GIF &amp; SVG artwork auto-generated inside this repo by <code>scripts/generate_assets.py</code> &amp; <code>scripts/generate_itachi_pfp.py</code>. Click the profile pic to open <code>assets/itachi-pfp.gif</code>.</sub>
 
 </div>
