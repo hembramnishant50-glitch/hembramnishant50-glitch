@@ -1,8 +1,9 @@
 <div align="center">
-  <img src="./assets/hero-banner.jpg" alt="Twilight comet sky over a coastal Japanese hillside railway town" width="100%" />
-
-  <h1>Nishant</h1>
-  <p><sub><em>Building calm, thoughtful software — one quiet evening at a time.</em></sub></p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img src="./assets/hero-dark.svg" alt="Nishant — Omarchy / Hyprland desktop hero" width="100%" />
+  </picture>
 
   <p>
     <a href="https://github.com/hembramnishant50-glitch?tab=repositories">Repositories</a> ·

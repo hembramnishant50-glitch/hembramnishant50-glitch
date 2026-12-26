@@ -2,11 +2,10 @@
 """Dual-theme (dark/light) Omarchy/Hyprland rice + Bento SVG generator.
 
 Standard library only. Reads live metrics from data/profile_stats.json and writes:
+  - assets/hero-{dark,light}.svg           (Omarchy Waybar + Hyprland hero banner)
   - assets/neofetch-{dark,light}.svg       (Kitty / fastfetch terminal card)
   - assets/bento-<key>-{dark,light}.svg    (6 flagship Bento project cards)
   - assets/stats-{dark,light}.svg          (Contribution heatmap + language bar)
-
-The real painted anime hero banner (assets/hero-banner.jpg) is never modified.
 """
 from __future__ import annotations
 
@@ -22,39 +21,41 @@ MONO = "'Maple Mono NF CN',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospac
 
 THEMES = {
     "dark": {
-        "bg": "#0d1117",
-        "card": "#11161d",
-        "bar": "#161b22",
-        "border": "#30363d",
-        "divider": "#21262d",
-        "text": "#f0f6fc",
-        "muted": "#8b949e",
-        "subtle": "#6e7681",
-        "key": "#e08e68",       # Copper Night warm accent
-        "user": "#b9a4ff",      # Soft lavender
-        "host": "#8be4ff",      # Sky cyan
-        "ok": "#7ee787",
-        "dot_r": "#ff7b72",
-        "dot_y": "#f2cc60",
-        "dot_g": "#56d364",
-        "heat": ["#161b22", "#1f3a63", "#2d60a8", "#58a6ff", "#ffd89b"],
-        "heat_stroke": "#21262d",
-        "swatches": ["#e08e68", "#f3d9a4", "#7ee787", "#8be4ff", "#79c0ff", "#b9a4ff", "#ffa6c8", "#8b949e"],
+# Real Omarchy / Copper Night colors on dark; crisp paper slate on light
+        "bg": "#0b0b12",
+        "card": "#11111b",
+        "bar": "#181825",
+        "border": "#313244",
+        "divider": "#26273a",
+        "text": "#cad3f5",
+        "muted": "#939ab7",
+        "subtle": "#6e738d",
+        "key": "#fab387",       # Copper Night accent
+        "user": "#c6a0f6",      # Copper Night mauve
+        "host": "#8bd5ca",      # Copper Night cyan
+        "ok": "#a6da95",
+        "red": "#ed8796",
+        "dot_r": "#ed8796",
+        "dot_y": "#eed49f",
+        "dot_g": "#a6da95",
+        "heat": ["#181825", "#2d325a", "#4f569c", "#8aadf4", "#fab387"],
+        "heat_stroke": "#26273a",
+        "swatches": ["#fab387", "#eed49f", "#a6da95", "#8bd5ca", "#8aadf4", "#c6a0f6", "#ed8796", "#6e738d"],
         "lang_colors": {
-            "Kotlin": "#a78bfa",
-            "TypeScript": "#60a5fa",
-            "QML": "#6ee7b7",
-            "Shell": "#fbbf24",
-            "Python": "#7dd3fc",
-            "CSS": "#f472b6",
-            "Lua": "#8be4ff",
-            "Other": "#64748b",
+            "Kotlin": "#c6a0f6",
+            "TypeScript": "#8aadf4",
+            "QML": "#a6da95",
+            "Shell": "#fab387",
+            "Python": "#8bd5ca",
+            "CSS": "#ed8796",
+            "Lua": "#7dc4e4",
+            "Other": "#6e738d",
         },
     },
     "light": {
-        "bg": "#ffffff",
+        "bg": "#f6f8fa",
         "card": "#ffffff",
-        "bar": "#f6f8fa",
+        "bar": "#f0f3f7",
         "border": "#d0d7de",
         "divider": "#e8ecef",
         "text": "#1f2328",
@@ -64,6 +65,7 @@ THEMES = {
         "user": "#6639ba",
         "host": "#0969da",
         "ok": "#1a7f37",
+        "red": "#cf222e",
         "dot_r": "#ff5f56",
         "dot_y": "#ffbd2e",
         "dot_g": "#27c93f",
@@ -91,7 +93,7 @@ BENTO_CARDS = [
         "title": "omarchy-coppernight-theme",
         "desc": "OLED copper and mauve rice for Omarchy,",
         "desc2": "Hyprland, Waybar & Hyprlock.",
-        "palette": ["#121016", "#e08e68", "#c28ea8", "#f3d9a4"],
+        "palette": ["#11111b", "#fab387", "#c6a0f6", "#ed8796"],
     },
     {
         "key": "macchiato",
@@ -107,7 +109,7 @@ BENTO_CARDS = [
         "title": "omarchy-lavender-theme",
         "desc": "Unified purple dark Omarchy theme built",
         "desc2": "for calm, distraction-free sessions.",
-        "palette": ["#191627", "#b9a4ff", "#d4bfff", "#7dd3fc"],
+        "palette": ["#11111b", "#cba6f7", "#89b4fa", "#94e2d5"],
     },
     {
         "key": "ronin",
@@ -155,6 +157,156 @@ def text(
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-size="{size}" '
         f'font-weight="{weight}" text-anchor="{anchor}" fill="{fill}"{sp}>{esc(s)}</text>'
+    )
+
+
+def omarchy_mark(x: float, y: float, size: float, grad_id: str) -> str:
+    """Crisp vector reconstruction of the iconic geometric Omarchy emblem."""
+    # Exact grid based on ~/.config/omarchy/branding/about.txt (27x26 proportion -> square)
+    u = size / 27.0
+    # Outer square frame with exact top-center & bottom-center notch cutouts and interior L-bars
+    rects = [
+        # Top border
+        (0, 0, 27, 2),
+        # Left border
+        (0, 0, 2, 26),
+        # Right border
+        (25, 0, 2, 26),
+        # Bottom-left & bottom-right border segments (gap in bottom center)
+        (0, 24, 14.5, 2),
+        (17, 24, 10, 2),
+        # Center vertical stem top
+        (12.5, 0, 2, 6),
+        # Upper horizontal inner bar
+        (4, 4, 10.5, 2),
+        (19, 4, 4, 2),
+        # Inner left vertical & notch
+        (4, 4, 2, 18),
+        (0, 12, 6, 2),
+        # Inner right vertical
+        (21, 4, 2, 18),
+        # Lower horizontal inner bar
+        (4, 20, 19, 2),
+        # Lower center vertical stem
+        (12.5, 20, 2, 6),
+    ]
+    bars = "".join(
+        f'<rect x="{x + rx * u:.2f}" y="{y + ry * u:.2f}" width="{rw * u:.2f}" height="{rh * u:.2f}"/>'
+        for rx, ry, rw, rh in rects
+    )
+    return f'<g fill="url(#{grad_id})">{bars}</g>'
+
+
+def build_hero(stats: dict, mode: str) -> str:
+    """Authentic Omarchy Waybar + Hyprland tiled hero banner (dual-theme)."""
+    t = THEMES[mode]
+    W, H = 900, 294
+
+    # Subtle dot-grid pattern inside main tiled window
+    defs = (
+        f'<defs>'
+        f'<pattern id="dotGrid_{mode}" width="22" height="22" patternUnits="userSpaceOnUse">'
+        f'<circle cx="11" cy="11" r="0.9" fill="{t["subtle"]}" opacity="0.24"/></pattern>'
+        f'<linearGradient id="omBorder_{mode}" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="{t["key"]}"/>'
+        f'<stop offset="0.52" stop-color="{t["user"]}"/>'
+        f'<stop offset="1" stop-color="{t["host"]}"/></linearGradient>'
+        f'<linearGradient id="omEmblem_{mode}" gradientUnits="userSpaceOnUse" x1="82" y1="98" x2="220" y2="236">'
+        f'<stop offset="0" stop-color="{t["key"]}"/>'
+        f'<stop offset="0.55" stop-color="{t["user"]}"/>'
+        f'<stop offset="1" stop-color="{t["host"]}"/></linearGradient>'
+        f'<radialGradient id="omGlow_{mode}" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0" stop-color="{t["key"]}" stop-opacity="0.24"/>'
+        f'<stop offset="0.55" stop-color="{t["user"]}" stop-opacity="0.09"/>'
+        f'<stop offset="1" stop-color="{t["user"]}" stop-opacity="0"/></radialGradient>'
+        f'</defs>'
+    )
+
+    p = [
+        defs,
+        # Outer desktop backdrop
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        # Authentic Omarchy top Waybar strip
+        f'<rect x="14" y="12" width="{W - 28}" height="32" rx="8" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="0.9"/>',
+    ]
+
+    # Waybar left: Hyprland workspaces
+    ws_x = 26
+    for ws in range(1, 6):
+        if ws == 1:
+            p.append(f'<rect x="{ws_x}" y="19" width="26" height="18" rx="5" fill="{t["key"]}"/>')
+            p.append(text(ws_x + 13, 31.5, str(ws), 10.5, t["bg"] if mode == "dark" else "#ffffff", MONO, "middle", 700))
+            ws_x += 34
+        else:
+            p.append(text(ws_x + 7, 31.5, str(ws), 10.5, t["subtle"], MONO, "middle", 500))
+            ws_x += 20
+    p.append(f'<line x1="{ws_x + 4}" y1="21" x2="{ws_x + 4}" y2="35" stroke="{t["divider"]}" stroke-width="1"/>')
+    p.append(text(ws_x + 14, 31.5, "hyprland · wayland", 10.2, t["muted"], MONO, "start", 500))
+
+    # Waybar center: clean title
+    p.append(text(W / 2, 31.5, "nishant@omarchy", 11, t["text"], MONO, "middle", 600))
+
+    # Waybar right: active theme pill + subtle status dots
+    p.append(f'<circle cx="{W - 146}" cy="28" r="3.8" fill="{t["key"]}"/>')
+    p.append(text(W - 137, 31.5, "copper-night", 10.2, t["muted"], MONO, "start", 500))
+    p.append(f'<circle cx="{W - 56}" cy="28" r="3.5" fill="{t["ok"]}"/>')
+    p.append(text(W - 47, 31.5, "LIVE", 9.8, t["ok"], MONO, "start", 700, 0.5))
+
+    # Main Hyprland tiled active window (Copper -> Mauve active border!)
+    wx, wy, ww, wh = 14, 54, W - 28, H - 68
+    p += [
+        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="{t["card"]}"/>',
+        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="url(#dotGrid_{mode})"/>',
+        f'<circle cx="152" cy="{wy + wh / 2:.1f}" r="118" fill="url(#omGlow_{mode})"/>',
+        f'<rect x="{wx + 0.75}" y="{wy + 0.75}" width="{ww - 1.5}" height="{wh - 1.5}" rx="11.5" fill="none" stroke="url(#omBorder_{mode})" stroke-width="1.6"/>',
+        # Crisp corner window coordinates badge in bottom-right
+        text(wx + ww - 22, wy + wh - 18, "SUPER+SPACE", 9.8, t["subtle"], MONO, "end", 500, 0.8),
+        # Left: iconic Omarchy geometric emblem
+        omarchy_mark(82, wy + 44, 138, f"omEmblem_{mode}"),
+        # Subtle vertical separator
+        f'<line x1="258" y1="{wy + 34}" x2="258" y2="{wy + wh - 34}" stroke="{t["divider"]}" stroke-width="1"/>',
+    ]
+
+    # Right: bold Omarchy typography + blinking terminal block cursor + live KPI chips
+    tx = 290
+    p += [
+        # Eyebrow pill
+        f'<rect x="{tx}" y="{wy + 34}" width="214" height="22" rx="11" fill="{t["bar"]}" stroke="{t["border"]}" stroke-width="0.9"/>',
+        f'<circle cx="{tx + 12}" cy="{wy + 45}" r="3.2" fill="{t["key"]}"/>',
+        text(tx + 22, wy + 48.5, "ARCH  ·  OMARCHY  ·  KOTLIN", 9.5, t["muted"], MONO, "start", 600, 0.8),
+        # Main wordmark + animated cursor block
+        text(tx - 2, wy + 109, "NISHANT", 52, t["text"], SANS, "start", 800, 5),
+        f'<rect x="{tx + 296}" y="{wy + 73}" width="14" height="38" rx="2" fill="{t["key"]}">'
+        f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite"/></rect>',
+        # Tagline
+        text(tx, wy + 137, "Linux ricer  ·  Omarchy theme maker  ·  Android learner", 13.5, t["muted"], SANS, "start", 400),
+    ]
+
+    # Compact live KPI chips row
+    chips = [
+        (f'★ {stats["total_stars"]}', "stars", t["key"]),
+        (f'● {stats["total_commits"]}', "commits", t["user"]),
+        (f'▣ {stats["repos_count"]}', "repos", t["host"]),
+        (f'↗ {stats["total_contributions"]}', "contribs/yr", t["ok"]),
+    ]
+    cx = tx
+    cy = wy + 157
+    for val, lbl, col in chips:
+        content = f"{val} {lbl}"
+        cw = len(content) * 6.9 + 20
+        p.append(f'<rect x="{cx:.1f}" y="{cy}" width="{cw:.1f}" height="24" rx="6" fill="{t["bar"]}" stroke="{t["border"]}" stroke-width="0.9"/>')
+        p.append(text(cx + 10, cy + 15.8, val, 10.6, col, MONO, "start", 600))
+        p.append(text(cx + 10 + len(val) * 6.8 + 6, cy + 15.8, lbl, 10.2, t["muted"], MONO, "start", 400))
+        cx += cw + 8
+
+    # Subtle bottom-left prompt line
+    p.append(text(tx, wy + wh - 18, "❯ building calm, zero-bloat open-source tools", 10.5, t["subtle"], MONO, "start", 400))
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'role="img" aria-label="Nishant — Omarchy / Hyprland desktop hero ({mode} theme)">'
+        f'<title>Nishant — Omarchy</title>'
+        f'{"".join(p)}</svg>\n'
     )
 
 
@@ -389,13 +541,14 @@ def main() -> int:
     ASSETS.mkdir(exist_ok=True)
     count = 0
     for mode in ("dark", "light"):
+        (ASSETS / f"hero-{mode}.svg").write_text(build_hero(stats, mode), encoding="utf-8")
         (ASSETS / f"neofetch-{mode}.svg").write_text(build_neofetch(stats, mode), encoding="utf-8")
         (ASSETS / f"stats-{mode}.svg").write_text(build_stats_svg(stats, mode), encoding="utf-8")
-        count += 2
+        count += 3
         for card in BENTO_CARDS:
             (ASSETS / f'bento-{card["key"]}-{mode}.svg').write_text(build_bento(card, stats, mode), encoding="utf-8")
             count += 1
-    print(f"Wrote {count} dual-theme SVGs (fastfetch + 6 Bento cards + stats)")
+    print(f"Wrote {count} dual-theme SVGs (hero + fastfetch + 6 Bento cards + stats)")
     return 0
 
 
