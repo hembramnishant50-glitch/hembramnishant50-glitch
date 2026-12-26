@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Minimalist dual-theme (dark/light) GitHub profile stats SVG generator.
+"""Dual-theme (dark/light) Omarchy/Hyprland rice + Bento SVG generator.
 
 Standard library only. Reads live metrics from data/profile_stats.json and writes:
-  - assets/stats-dark.svg
-  - assets/stats-light.svg
+  - assets/neofetch-{dark,light}.svg       (Kitty / fastfetch terminal card)
+  - assets/bento-<key>-{dark,light}.svg    (6 flagship Bento project cards)
+  - assets/stats-{dark,light}.svg          (Contribution heatmap + language bar)
 
-The hand-crafted / AI-generated anime artwork (hero.png, footer.png) is left untouched.
+The real painted anime hero banner (assets/hero-banner.jpg) is never modified.
 """
 from __future__ import annotations
 
@@ -15,25 +16,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-W = 900
-H = 304
 
 SANS = "ui-sans-serif,-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,'SFMono-Regular','Maple Mono NF CN',Menlo,Consolas,monospace"
+MONO = "'Maple Mono NF CN',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace"
 
 THEMES = {
     "dark": {
         "bg": "#0d1117",
-        "surface": "#161b22",
+        "card": "#11161d",
+        "bar": "#161b22",
         "border": "#30363d",
+        "divider": "#21262d",
         "text": "#f0f6fc",
         "muted": "#8b949e",
         "subtle": "#6e7681",
-        "divider": "#21262d",
-        "accent": "#8be4ff",
-        "accent_soft": "#ffa6c8",
+        "key": "#e08e68",       # Copper Night warm accent
+        "user": "#b9a4ff",      # Soft lavender
+        "host": "#8be4ff",      # Sky cyan
+        "ok": "#7ee787",
+        "dot_r": "#ff7b72",
+        "dot_y": "#f2cc60",
+        "dot_g": "#56d364",
         "heat": ["#161b22", "#1f3a63", "#2d60a8", "#58a6ff", "#ffd89b"],
         "heat_stroke": "#21262d",
+        "swatches": ["#e08e68", "#f3d9a4", "#7ee787", "#8be4ff", "#79c0ff", "#b9a4ff", "#ffa6c8", "#8b949e"],
         "lang_colors": {
             "Kotlin": "#a78bfa",
             "TypeScript": "#60a5fa",
@@ -41,21 +47,29 @@ THEMES = {
             "Shell": "#fbbf24",
             "Python": "#7dd3fc",
             "CSS": "#f472b6",
+            "Lua": "#8be4ff",
             "Other": "#64748b",
         },
     },
     "light": {
         "bg": "#ffffff",
-        "surface": "#f6f8fa",
+        "card": "#ffffff",
+        "bar": "#f6f8fa",
         "border": "#d0d7de",
+        "divider": "#e8ecef",
         "text": "#1f2328",
         "muted": "#59636e",
         "subtle": "#818b98",
-        "divider": "#e8ecef",
-        "accent": "#0969da",
-        "accent_soft": "#bf3989",
+        "key": "#bc4c00",
+        "user": "#6639ba",
+        "host": "#0969da",
+        "ok": "#1a7f37",
+        "dot_r": "#ff5f56",
+        "dot_y": "#ffbd2e",
+        "dot_g": "#27c93f",
         "heat": ["#eff2f5", "#c6dcfa", "#7ab3f2", "#2f81f7", "#e07a5f"],
         "heat_stroke": "#e1e6eb",
+        "swatches": ["#bc4c00", "#9a6700", "#1a7f37", "#0969da", "#1f6feb", "#6639ba", "#bf3989", "#59636e"],
         "lang_colors": {
             "Kotlin": "#7c3aed",
             "TypeScript": "#2563eb",
@@ -63,10 +77,63 @@ THEMES = {
             "Shell": "#d97706",
             "Python": "#0284c7",
             "CSS": "#db2777",
+            "Lua": "#0969da",
             "Other": "#64748b",
         },
     },
 }
+
+# 6 featured Bento cards — themes include real palette strips!
+BENTO_CARDS = [
+    {
+        "key": "coppernight",
+        "repo": "omarchy-coppernight-theme",
+        "title": "omarchy-coppernight-theme",
+        "desc": "OLED copper and mauve rice for Omarchy,",
+        "desc2": "Hyprland, Waybar & Hyprlock.",
+        "palette": ["#121016", "#e08e68", "#c28ea8", "#f3d9a4"],
+    },
+    {
+        "key": "macchiato",
+        "repo": "omarchy-macchiato-core-theme",
+        "title": "omarchy-macchiato-core-theme",
+        "desc": "Crisp, solid-state Catppuccin Macchiato",
+        "desc2": "theme tuned for Omarchy Linux.",
+        "palette": ["#24273a", "#c6a0f6", "#8aadf4", "#eed49f"],
+    },
+    {
+        "key": "lavender",
+        "repo": "omarchy-lavender-theme",
+        "title": "omarchy-lavender-theme",
+        "desc": "Unified purple dark Omarchy theme built",
+        "desc2": "for calm, distraction-free sessions.",
+        "palette": ["#191627", "#b9a4ff", "#d4bfff", "#7dd3fc"],
+    },
+    {
+        "key": "ronin",
+        "repo": "omarchy-midnight-ronin",
+        "title": "omarchy-midnight-ronin",
+        "desc": "Minimal dark late-night theme with high",
+        "desc2": "contrast and crisp editorial accents.",
+        "palette": ["#0d111a", "#3d5a80", "#e0fbfc", "#ee6c4d"],
+    },
+    {
+        "key": "metaclean",
+        "repo": "MetaClean",
+        "title": "MetaClean",
+        "desc": "Offline forensic photo & video metadata",
+        "desc2": "remover for Android (zero network).",
+        "pill": "0 INTERNET",
+    },
+    {
+        "key": "eyecare",
+        "repo": "omarchy-eyecare",
+        "title": "omarchy-eyecare",
+        "desc": "Native 20-20-20 screen break reminder",
+        "desc2": "built for Hyprland & Quickshell.",
+        "pill": "20-20-20",
+    },
+]
 
 
 def esc(val: object) -> str:
@@ -91,20 +158,158 @@ def text(
     )
 
 
+def build_neofetch(stats: dict, mode: str) -> str:
+    """Authentic Kitty/Hyprland fastfetch terminal card using live GitHub stats."""
+    t = THEMES[mode]
+    W, H = 900, 318
+    p = [
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        # Terminal top bar
+        f'<path d="M1,12 Q1,1 12,1 H{W - 12} Q{W - 1},1 {W - 1},12 V38 H1 Z" fill="{t["bar"]}"/>',
+        f'<line x1="1" y1="38" x2="{W - 1}" y2="38" stroke="{t["divider"]}" stroke-width="1"/>',
+        # Subtle macOS/Kitty dots
+        f'<circle cx="22" cy="19.5" r="5" fill="{t["dot_r"]}" opacity="0.88"/>',
+        f'<circle cx="38" cy="19.5" r="5" fill="{t["dot_y"]}" opacity="0.88"/>',
+        f'<circle cx="54" cy="19.5" r="5" fill="{t["dot_g"]}" opacity="0.88"/>',
+        text(W / 2, 23.5, "nishant@omarchy: ~  —  kitty", 11.5, t["muted"], MONO, "middle", 500),
+        text(W - 22, 23.5, "Hyprland", 10.5, t["subtle"], MONO, "end", 500),
+        # Prompt line
+        text(28, 66, "❯", 13, t["ok"], MONO, weight=700),
+        text(45, 66, "fastfetch", 12.5, t["text"], MONO, weight=500),
+        text(122, 66, "--theme copper-night", 12, t["subtle"], MONO, weight=400),
+        # Subtle vertical divider between Arch emblem and system info
+        f'<line x1="258" y1="90" x2="258" y2="290" stroke="{t["divider"]}" stroke-width="1"/>',
+    ]
+
+    # Left panel: crisp geometric Arch/Omarchy emblem + subtle caption
+    cx, cy = 140, 174
+    p += [
+        f'<defs>'
+        f'<linearGradient id="archGrad_{mode}" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="{t["host"]}"/>'
+        f'<stop offset="0.55" stop-color="{t["user"]}"/>'
+        f'<stop offset="1" stop-color="{t["key"]}"/></linearGradient></defs>',
+        # Outer thin ring accent (subtle Omarchy homage)
+        f'<circle cx="{cx}" cy="{cy}" r="66" fill="none" stroke="{t["divider"]}" stroke-width="1.2" stroke-dasharray="4 4"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="54" fill="{t["bar"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        # Crisp Arch Linux triangle glyph
+        f'<path d="M{cx},{cy - 30} '
+        f'C{cx - 4},{cy - 18} {cx - 10},{cy - 6} {cx - 15},{cy + 4} '
+        f'C{cx - 10},{cy + 1} {cx - 6},{cy - 2} {cx - 4},{cy + 0} '
+        f'C{cx - 12},{cy + 7} {cx - 21},{cy + 19} {cx - 28},{cy + 28} '
+        f'C{cx - 16},{cy + 21} {cx - 8},{cy + 17} {cx - 5},{cy + 16} '
+        f'C{cx - 6},{cy + 7} {cx - 3},{cy + 3} {cx},{cy + 3} '
+        f'C{cx + 3},{cy + 3} {cx + 6},{cy + 7} {cx + 5},{cy + 16} '
+        f'C{cx + 8},{cy + 17} {cx + 16},{cy + 21} {cx + 28},{cy + 28} '
+        f'C{cx + 18},{cy + 12} {cx + 7},{cy - 12} {cx},{cy - 30} Z" '
+        f'fill="url(#archGrad_{mode})"/>',
+        text(cx, 263, "ARCH · OMARCHY", 10.5, t["muted"], MONO, "middle", 600, 1.5),
+        text(cx, 280, "student · ricer · dev", 10, t["subtle"], MONO, "middle", 400),
+    ]
+
+    # Right panel: clean fastfetch rows
+    rx = 286
+    p += [
+        f'<text x="{rx}" y="102" font-family="{MONO}" font-size="13.5" font-weight="700">'
+        f'<tspan fill="{t["user"]}">nishant</tspan>'
+        f'<tspan fill="{t["subtle"]}">@</tspan>'
+        f'<tspan fill="{t["host"]}">omarchy</tspan></text>',
+        f'<line x1="{rx}" y1="112" x2="{W - 30}" y2="112" stroke="{t["divider"]}" stroke-width="1"/>',
+    ]
+
+    rows = [
+        ("OS", "Arch Linux x86_64"),
+        ("WM / DE", "Hyprland (Wayland) · Quickshell"),
+        ("Terminal", "Kitty · Neovim · Zsh"),
+        ("Learning", "Android — Kotlin, Jetpack Compose, Room"),
+        ("Stack", "Kotlin · TypeScript · QML · Python · Rust · Lua"),
+        ("GitHub", f'{stats["total_stars"]} stars · {stats["total_commits"]} commits · {stats["repos_count"]} repos'),
+        ("Joined", f'{stats.get("joined_year", "2025")} · {stats["followers"]} followers · open source'),
+    ]
+    for i, (k, v) in enumerate(rows):
+        ry = 136 + i * 22
+        p.append(text(rx, ry, f"{k:<9}", 12, t["key"], MONO, weight=600))
+        p.append(text(rx + 88, ry, v, 12, t["text"], MONO, weight=400))
+
+    # Signature terminal palette swatch row at bottom
+    for i, sw in enumerate(t["swatches"]):
+        p.append(f'<rect x="{rx + i * 26}" y="280" width="18" height="10" rx="3" fill="{sw}"/>')
+    p.append(text(W - 30, 289, f'{stats["total_contributions"]} contribs / yr', 10.5, t["subtle"], MONO, "end", 500))
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'role="img" aria-label="Nishant Hyprland/Omarchy fastfetch profile card ({mode} theme)">'
+        f'<title>nishant@omarchy — fastfetch</title>'
+        f'{"".join(p)}</svg>\n'
+    )
+
+
+def build_bento(card: dict, stats: dict, mode: str) -> str:
+    """Clean, flat product-grade Bento project card."""
+    t = THEMES[mode]
+    W, H = 442, 132
+    info = next((r for r in stats.get("featured", []) if r["name"] == card["repo"]), {})
+    lang = info.get("lang", "")
+    lang_col = t["lang_colors"].get(lang, t["muted"])
+    stars = info.get("stars", 0)
+    forks = info.get("forks", 0)
+
+    p = [
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        # Top subtle accent bar on left edge inside card
+        f'<circle cx="26" cy="30" r="4.5" fill="{lang_col}"/>',
+        text(39, 34, card["title"], 14, t["text"], SANS, weight=600),
+        text(W - 22, 34, "↗", 13.5, t["subtle"], SANS, "end", 500),
+        text(22, 60, card["desc"], 12.2, t["muted"], SANS, weight=400),
+        text(22, 78, card["desc2"], 12.2, t["muted"], SANS, weight=400),
+        f'<line x1="22" y1="94" x2="{W - 22}" y2="94" stroke="{t["divider"]}" stroke-width="0.9"/>',
+    ]
+
+    # Bottom-left metadata: language + stars + forks
+    mx = 22.0
+    if lang:
+        p.append(text(mx, 115, lang, 11, t["muted"], MONO, weight=500))
+        mx += len(lang) * 7.2 + 16
+    if stars:
+        p.append(text(mx, 115, f"★ {stars}", 11, t["key"], MONO, weight=500))
+        mx += len(f"★ {stars}") * 7.2 + 16
+    if forks:
+        p.append(text(mx, 115, f"⑂ {forks}", 11, t["subtle"], MONO, weight=400))
+
+    # Bottom-right signature element: real color palette strip OR crisp badge pill
+    if "palette" in card:
+        px = W - 22 - len(card["palette"]) * 18 + 4
+        for i, col in enumerate(card["palette"]):
+            p.append(
+                f'<rect x="{px + i * 18:.1f}" y="104" width="14" height="12" rx="3" fill="{col}" stroke="{t["border"]}" stroke-width="0.7"/>'
+            )
+    elif "pill" in card:
+        pw = len(card["pill"]) * 6.8 + 18
+        px = W - 22 - pw
+        p.append(f'<rect x="{px:.1f}" y="101" width="{pw:.1f}" height="19" rx="9.5" fill="{t["bar"]}" stroke="{t["border"]}" stroke-width="0.8"/>')
+        p.append(text(px + pw / 2, 114, card["pill"], 9.5, t["muted"], MONO, "middle", 600, 0.5))
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+        f'role="img" aria-label="{esc(card["title"])} ({esc(mode)} theme)">'
+        f'<title>{esc(card["title"])}</title>'
+        f'{"".join(p)}</svg>\n'
+    )
+
+
 def build_stats_svg(stats: dict, mode: str) -> str:
     t = THEMES[mode]
+    W, H = 900, 304
     weeks = stats.get("contrib_weeks", [])[-53:]
     flat = [n for w in weeks for n in w]
     active_days = sum(1 for n in flat if n > 0)
     peak_day = max(flat) if flat else 0
 
     parts: list[str] = [
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>',
+        text(28, 38, "Contribution Activity", 14.5, t["text"], weight=600),
+        text(28, 56, f'{stats["total_contributions"]} contributions in the last year  ·  {active_days} active days  ·  peak {peak_day}/day', 11.5, t["muted"]),
     ]
-
-    # Header row: clean title + 4 inline KPI figures
-    parts.append(text(28, 38, "Contribution Activity", 14.5, t["text"], weight=600))
-    parts.append(text(28, 56, f'{stats["total_contributions"]} contributions in the last year  ·  {active_days} active days  ·  peak {peak_day}/day', 11.5, t["muted"]))
 
     kpis = [
         (str(stats["total_stars"]), "Stars"),
@@ -119,7 +324,6 @@ def build_stats_svg(stats: dict, mode: str) -> str:
 
     parts.append(f'<line x1="28" y1="70" x2="{W - 28}" y2="70" stroke="{t["divider"]}" stroke-width="1"/>')
 
-    # Clean GitHub-style contribution grid
     cell = 12.2
     gap = 3.5
     step = cell + gap
@@ -137,7 +341,6 @@ def build_stats_svg(stats: dict, mode: str) -> str:
                 f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3" fill="{t["heat"][lv]}"{stroke}/>'
             )
 
-    # Compact Less -> More legend right-aligned flush under heatmap
     ly = y0 + 7 * step + 10
     grid_right = x0 + grid_w
     parts.append(text(grid_right - 102, ly + 8.5, "Less", 10, t["subtle"], anchor="end", weight=500))
@@ -146,10 +349,8 @@ def build_stats_svg(stats: dict, mode: str) -> str:
         parts.append(f'<rect x="{grid_right - 95 + i * 13:.1f}" y="{ly:.1f}" width="10" height="10" rx="2.5" fill="{c}"{stroke}/>')
     parts.append(text(grid_right, ly + 8.5, "More", 10, t["subtle"], anchor="end", weight=500))
 
-    # Divider before language section
     parts.append(f'<line x1="28" y1="220" x2="{W - 28}" y2="220" stroke="{t["divider"]}" stroke-width="1"/>')
 
-    # Language breakdown bar
     langs = stats.get("top_langs", [])
     total = sum(l["pct"] for l in langs) or 1.0
     bar_x, bar_y, bar_w, bar_h = 28, 236, W - 56, 8
@@ -167,9 +368,7 @@ def build_stats_svg(stats: dict, mode: str) -> str:
         f'<g clip-path="url(#lb_{mode})">{"".join(bar_segs)}</g>'
     )
 
-    # Evenly spaced horizontal legend row with generous padding for uppercase names like QML/CSS
-    n_langs = max(1, len(langs))
-    col_w = bar_w / n_langs
+    col_w = bar_w / max(1, len(langs))
     for idx, l in enumerate(langs):
         col = t["lang_colors"].get(l["name"], fallback_palette[idx % len(fallback_palette)])
         lx = bar_x + idx * col_w
@@ -188,10 +387,15 @@ def build_stats_svg(stats: dict, mode: str) -> str:
 def main() -> int:
     stats = json.loads((ROOT / "data" / "profile_stats.json").read_text(encoding="utf-8"))
     ASSETS.mkdir(exist_ok=True)
+    count = 0
     for mode in ("dark", "light"):
-        out = ASSETS / f"stats-{mode}.svg"
-        out.write_text(build_stats_svg(stats, mode), encoding="utf-8")
-    print("Wrote stats-dark.svg and stats-light.svg")
+        (ASSETS / f"neofetch-{mode}.svg").write_text(build_neofetch(stats, mode), encoding="utf-8")
+        (ASSETS / f"stats-{mode}.svg").write_text(build_stats_svg(stats, mode), encoding="utf-8")
+        count += 2
+        for card in BENTO_CARDS:
+            (ASSETS / f'bento-{card["key"]}-{mode}.svg').write_text(build_bento(card, stats, mode), encoding="utf-8")
+            count += 1
+    print(f"Wrote {count} dual-theme SVGs (fastfetch + 6 Bento cards + stats)")
     return 0
 
 

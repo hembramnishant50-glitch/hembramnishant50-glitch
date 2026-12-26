@@ -11,46 +11,86 @@
   </p>
 </div>
 
----
+<br />
 
-### About Me
-
-Hi, I'm **Nishant** — a student who spends way too much time polishing Linux desktops, crafting custom **Omarchy** themes, and learning Android development with **Kotlin & Jetpack Compose**.
-
-I care a lot about the small details people actually feel when they use software: calm color palettes, snappy offline-first tools, zero bloat, and interfaces that stay out of your way while still feeling nice to look at. Most of what I build starts because I wanted something simpler, quieter, or better-looking on my own Arch + Hyprland setup.
-
-- **Currently learning:** Android development — Jetpack Compose, Room, and clean offline-first architecture
-- **Daily environment:** Arch Linux · Hyprland · Omarchy · Quickshell · Neovim · Kitty
-- **Enjoying:** Dotfiles, desktop theming, utility apps, and shipping small open-source projects
-- **Philosophy:** *Good tools don't have to be loud — they just have to feel right.*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/neofetch-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/neofetch-light.svg" />
+  <img src="./assets/neofetch-dark.svg" alt="nishant@omarchy — Hyprland fastfetch system card" width="100%" />
+</picture>
 
 <br />
 
-### Stack
+Hi, I'm **Nishant** — a student who cares about the small details people actually feel when they use software: calm color palettes, snappy offline-first tools, zero bloat, and clean interfaces that stay out of your way. Most of what I build starts because I wanted something simpler, quieter, or better-looking on my own **Arch + Hyprland** setup.
 
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=white)
-![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=flat-square&logo=hyprland&logoColor=0d1117)
-![Neovim](https://img.shields.io/badge/Neovim-57A143?style=flat-square&logo=neovim&logoColor=white)
-![Shell](https://img.shields.io/badge/Shell-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![QML](https://img.shields.io/badge/QML-41CD52?style=flat-square&logo=qt&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-DEA584?style=flat-square&logo=rust&logoColor=0d1117)
-![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)
+> *Good tools don't have to be loud — they just have to feel right.*
 
 <br />
 
 ### Featured Work
 
-| Project | Stack | About | Stars |
-| :--- | :---: | :--- | :---: |
-| **[omarchy-coppernight-theme](https://github.com/hembramnishant50-glitch/omarchy-coppernight-theme)** | `Lua` | OLED copper and mauve rice for Omarchy, Hyprland, Waybar & Hyprlock | 115 |
-| **[omarchy-macchiato-core-theme](https://github.com/hembramnishant50-glitch/omarchy-macchiato-core-theme)** | `Lua` | Crisp, solid-state Catppuccin Macchiato theme for Omarchy Linux | 33 |
-| **[omarchy-lavender-theme](https://github.com/hembramnishant50-glitch/omarchy-lavender-theme)** | `Lua` | Unified dark purple theme designed for everyday focus | 30 |
-| **[omarchy-midnight-ronin](https://github.com/hembramnishant50-glitch/omarchy-midnight-ronin)** | `CSS` | Minimal late-night dark theme with sharp contrast | 19 |
-| **[MetaClean](https://github.com/hembramnishant50-glitch/MetaClean)** | `Kotlin` | Offline forensic photo & video metadata remover for Android (`0` network permission) | — |
-| **[omarchy-eyecare](https://github.com/hembramnishant50-glitch/omarchy-eyecare)** | `Python` | Native 20-20-20 screen break reminder for Hyprland & Quickshell | 1 |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-coppernight-theme">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-coppernight-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/bento-coppernight-light.svg" />
+          <img src="./assets/bento-coppernight-dark.svg" alt="omarchy-coppernight-theme" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-macchiato-core-theme">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-macchiato-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/bento-macchiato-light.svg" />
+          <img src="./assets/bento-macchiato-dark.svg" alt="omarchy-macchiato-core-theme" width="100%" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-lavender-theme">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-lavender-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/bento-lavender-light.svg" />
+          <img src="./assets/bento-lavender-dark.svg" alt="omarchy-lavender-theme" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-midnight-ronin">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-ronin-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/bento-ronin-light.svg" />
+          <img src="./assets/bento-ronin-dark.svg" alt="omarchy-midnight-ronin" width="100%" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/MetaClean">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-metaclean-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/bento-metaclean-light.svg" />
+          <img src="./assets/bento-metaclean-dark.svg" alt="MetaClean" width="100%" />
+        </picture>
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-eyecare">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-eyecare-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/bento-eyecare-light.svg" />
+          <img src="./assets/bento-eyecare-dark.svg" alt="omarchy-eyecare" width="100%" />
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary><strong>More projects</strong> (8 repositories)</summary>
