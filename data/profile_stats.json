@@ -1,0 +1,586 @@
+{
+  "login": "hembramnishant50-glitch",
+  "name": "nishant",
+  "joined_year": "2025",
+  "followers": 16,
+  "following": 4,
+  "repos_count": 17,
+  "total_stars": 211,
+  "total_forks": 26,
+  "total_contributions": 659,
+  "total_commits": 629,
+  "total_issues": 3,
+  "top_langs": [
+    {
+      "name": "Kotlin",
+      "bytes": 1022095,
+      "pct": 28.6,
+      "color": "#A97BFF"
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 779039,
+      "pct": 21.8,
+      "color": "#3178c6"
+    },
+    {
+      "name": "QML",
+      "bytes": 674766,
+      "pct": 18.9,
+      "color": "#44a51c"
+    },
+    {
+      "name": "Shell",
+      "bytes": 346099,
+      "pct": 9.7,
+      "color": "#89e051"
+    },
+    {
+      "name": "Python",
+      "bytes": 267994,
+      "pct": 7.5,
+      "color": "#3572A5"
+    },
+    {
+      "name": "CSS",
+      "bytes": 255174,
+      "pct": 7.1,
+      "color": "#663399"
+    },
+    {
+      "name": "Other",
+      "bytes": 228174,
+      "pct": 6.4,
+      "color": "#6c7086"
+    }
+  ],
+  "featured": [
+    {
+      "name": "omarchy-coppernight-theme",
+      "stars": 115,
+      "forks": 15,
+      "lang": "Lua",
+      "url": "https://github.com/hembramnishant50-glitch/omarchy-coppernight-theme",
+      "description": "\u591c Copper Night \u2014 the last Omarchy rice you'll ever need. Hyprland \u00b7 Waybar \u00b7 Hyprlock \u00b7 Tokyo Night \u00b7 Arch Linux"
+    },
+    {
+      "name": "omarchy-macchiato-core-theme",
+      "stars": 33,
+      "forks": 5,
+      "lang": "Lua",
+      "url": "https://github.com/hembramnishant50-glitch/omarchy-macchiato-core-theme",
+      "description": "A solid-state, high-performance Catppuccin Macchiato theme for Omarchy Linux. "
+    },
+    {
+      "name": "omarchy-lavender-theme",
+      "stars": 30,
+      "forks": 2,
+      "lang": "Lua",
+      "url": "https://github.com/hembramnishant50-glitch/omarchy-lavender-theme",
+      "description": "A unified purple dark theme for Omarchy "
+    },
+    {
+      "name": "omarchy-midnight-ronin",
+      "stars": 19,
+      "forks": 1,
+      "lang": "CSS",
+      "url": "https://github.com/hembramnishant50-glitch/omarchy-midnight-ronin",
+      "description": ""
+    },
+    {
+      "name": "MetaClean",
+      "stars": 0,
+      "forks": 0,
+      "lang": "Kotlin",
+      "url": "https://github.com/hembramnishant50-glitch/MetaClean",
+      "description": "Offline forensic photo & video metadata remover for Android \u2014 strips GPS, device fingerprints, C2PA, AI prompts, social trackers, and hidden Motion Photo trailers with zero INTERNET permission."
+    },
+    {
+      "name": "omarchy-eyecare",
+      "stars": 1,
+      "forks": 0,
+      "lang": "Python",
+      "url": "https://github.com/hembramnishant50-glitch/omarchy-eyecare",
+      "description": "Native 20-20-20 eye health & screen break manager for Omarchy Linux (Hyprland + Quickshell)"
+    }
+  ],
+  "contrib_weeks": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      3
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      25,
+      1,
+      0,
+      1
+    ],
+    [
+      4,
+      3,
+      24,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      5,
+      27,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      24,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      1,
+      4,
+      5,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      24
+    ],
+    [
+      16,
+      7,
+      2,
+      1,
+      0,
+      1,
+      3
+    ],
+    [
+      2,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      14,
+      1,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11
+    ],
+    [
+      12,
+      5,
+      0,
+      6,
+      0,
+      6,
+      1
+    ],
+    [
+      1,
+      0,
+      7,
+      5,
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      22,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      17,
+      2,
+      31,
+      2,
+      0,
+      3,
+      8
+    ],
+    [
+      0,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      13,
+      1,
+      6,
+      0,
+      12
+    ],
+    [
+      46,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      3,
+      1,
+      7,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      7,
+      2,
+      4,
+      11,
+      15,
+      0
+    ]
+  ]
+}
