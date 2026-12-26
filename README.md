@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="./assets/hero-banner.svg" alt="Nishant: an evening sky over a railway town" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Nishant: twilight comet sky over a Japanese railway town" width="100%" />
 
-<img src="./assets/divider-sheet.svg" alt="Nice to meet you" width="100%" />
+<img src="./assets/divider-sheet.svg" alt="01 Nice to meet you" width="100%" />
 
 <img src="./assets/about.svg" alt="Nishant: student, learning Android development, loves Linux, dotfiles and Omarchy theming" width="100%" />
 
-<img src="./assets/divider-loadout.svg" alt="Toolbox" width="100%" />
+<img src="./assets/divider-loadout.svg" alt="02 Toolbox" width="100%" />
 
 <img src="./assets/loadout.svg" alt="Arch Linux, Hyprland, Omarchy, Neovim, Shell, Kitty, TypeScript, QML, Kotlin, Python, Rust, Lua" width="100%" />
 
-<img src="./assets/divider-quests.svg" alt="Featured works" width="100%" />
+<img src="./assets/divider-quests.svg" alt="03 Featured works" width="100%" />
 
 <table>
   <tr>
@@ -51,23 +51,65 @@
   </tr>
 </table>
 
-<img src="./assets/divider-sidequests.svg" alt="More projects" width="100%" />
+<img src="./assets/divider-sidequests.svg" alt="04 More projects" width="100%" />
 
-| Project | Stack | Summary |
-| :--- | :---: | :--- |
-| [💪 **RepForge**](https://github.com/hembramnishant50-glitch/RepForge) | `Kotlin` | Minimalist offline 100 Push-Ups Challenge Android app (Jetpack Compose + Room) |
-| [🛡️ **omarchy-sentinel**](https://github.com/hembramnishant50-glitch/omarchy-sentinel) | `QML` | Antivirus for Omarchy — offline ClamAV scans, VirusTotal v3 & 0600 vault |
-| [⌨️ **omarchy-typing-academy**](https://github.com/hembramnishant50-glitch/omarchy-typing-academy) | `QML` | Local touch-typing tutor with adaptive drills, games & live keyboard map |
-| [🧹 **omarchy-tidy**](https://github.com/hembramnishant50-glitch/omarchy-tidy) | `QML` | BleachBit-style cleaner for Omarchy — logs, caches, packages & leftovers |
-| [🌐 **omarchy-browser-support**](https://github.com/hembramnishant50-glitch/omarchy-browser-support) | `Shell` | Install, remove & switch browsers on Omarchy from the `Super+Space` menu |
-| [🎬 **vega-desktop**](https://github.com/hembramnishant50-glitch/vega-desktop) | `TypeScript` | MPV-powered desktop media app for Omarchy Linux (Tauri + React) |
-| [🌆 **omarchy-radius-theme**](https://github.com/hembramnishant50-glitch/omarchy-radius-theme) | `Shell` | Dusk city-lights inspired, blur-heavy rounded Omarchy theme |
-| [🖤 **omarchy-cherry-noir-theme**](https://github.com/hembramnishant50-glitch/omarchy-cherry-noir-theme) | `CSS` | Deep noir Omarchy theme with cherry accents for late-night sessions |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/RepForge">
+        <img src="./assets/mini-repforge.svg" alt="RepForge (Kotlin)" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-sentinel">
+        <img src="./assets/mini-sentinel.svg" alt="omarchy-sentinel (QML)" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-typing-academy">
+        <img src="./assets/mini-typing.svg" alt="omarchy-typing-academy (QML)" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-tidy">
+        <img src="./assets/mini-tidy.svg" alt="omarchy-tidy (QML)" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-browser-support">
+        <img src="./assets/mini-browser.svg" alt="omarchy-browser-support (Shell)" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/vega-desktop">
+        <img src="./assets/mini-vega.svg" alt="vega-desktop (TypeScript)" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-radius-theme">
+        <img src="./assets/mini-radius.svg" alt="omarchy-radius-theme (Shell)" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/hembramnishant50-glitch/omarchy-cherry-noir-theme">
+        <img src="./assets/mini-cherry.svg" alt="omarchy-cherry-noir-theme (CSS)" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
 
-<img src="./assets/divider-stats.svg" alt="Footprints" width="100%" />
+<img src="./assets/divider-stats.svg" alt="05 Footprints" width="100%" />
 
 <img src="./assets/stats-hud.svg" alt="Contributions and languages" width="100%" />
 
-<img src="./assets/footer.svg" alt="Thanks for visiting" width="100%" />
+<a href="https://github.com/hembramnishant50-glitch">
+  <img src="./assets/footer.svg" alt="Thanks for visiting — See you under the same sky" width="100%" />
+</a>
 
 </div>
