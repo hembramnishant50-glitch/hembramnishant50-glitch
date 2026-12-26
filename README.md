@@ -1,21 +1,22 @@
 <div align="center">
 
 <!-- HERO BANNER -->
-<img src="./assets/hero-banner.svg" alt="Nishant — Pixel Art Banner" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Nishant — Anime Twilight Shrine Banner" width="100%" />
 
-<br/><br/>
+<!-- DRIFTING SAKURA STREAM -->
+<img src="./assets/sakura-stream.svg" alt="Drifting Sakura Petals" width="100%" />
 
 <!-- CHARACTER SHEET -->
 <img src="./assets/divider-sheet.svg" alt="Character Sheet" width="100%" />
 <br/>
-<img src="./assets/player-card.svg" alt="Player 01 Character Sheet" width="100%" />
+<img src="./assets/player-card.svg" alt="Nishant Anime Character Sheet" width="100%" />
 
 <br/><br/>
 
 <!-- LOADOUT & TECH -->
 <img src="./assets/divider-loadout.svg" alt="Loadout and Tech" width="100%" />
 <br/>
-<img src="./assets/loadout.svg" alt="RPG Equipment & Tech Inventory" width="100%" />
+<img src="./assets/loadout.svg" alt="Daily Rig & Tech Stack" width="100%" />
 
 <br/><br/>
 
@@ -69,26 +70,28 @@
 
 | Quest | Stack | Summary |
 | :--- | :---: | :--- |
+| [💪 **RepForge**](https://github.com/hembramnishant50-glitch/RepForge) | `Kotlin` | Minimalist offline 100 Push-Ups Challenge Android app (Jetpack Compose + Room) |
 | [🛡️ **omarchy-sentinel**](https://github.com/hembramnishant50-glitch/omarchy-sentinel) | `QML` | Antivirus for Omarchy — offline ClamAV scans, VirusTotal v3 & 0600 vault |
 | [⌨️ **omarchy-typing-academy**](https://github.com/hembramnishant50-glitch/omarchy-typing-academy) | `QML` | Local touch-typing tutor with adaptive drills, games & live keyboard map |
 | [🧹 **omarchy-tidy**](https://github.com/hembramnishant50-glitch/omarchy-tidy) | `QML` | BleachBit-style cleaner for Omarchy — logs, caches, packages & leftovers |
-| [🌐 **omarchy-browser-support**](https://github.com/hembramnishant50-glitch/omarchy-browser-support) | `Shell` | Install, remove & switch browsers on Omarchy from the `Super+X` menu |
+| [🌐 **omarchy-browser-support**](https://github.com/hembramnishant50-glitch/omarchy-browser-support) | `Shell` | Install, remove & switch browsers on Omarchy from the `Super+Space` menu |
 | [🎬 **vega-desktop**](https://github.com/hembramnishant50-glitch/vega-desktop) | `TypeScript` | MPV-powered desktop media app for Omarchy Linux (Tauri + React) |
 | [🌆 **omarchy-radius-theme**](https://github.com/hembramnishant50-glitch/omarchy-radius-theme) | `Shell` | Dusk city-lights inspired, blur-heavy rounded Omarchy theme |
 | [🖤 **omarchy-cherry-noir-theme**](https://github.com/hembramnishant50-glitch/omarchy-cherry-noir-theme) | `CSS` | Deep noir Omarchy theme with cherry accents for late-night sessions |
 
 <br/>
 
-<!-- ARCADE STATS -->
-<img src="./assets/divider-stats.svg" alt="Arcade Stats" width="100%" />
+<!-- ANIME STATS -->
+<img src="./assets/divider-stats.svg" alt="Anime Stats" width="100%" />
 <br/>
-<img src="./assets/stats-hud.svg" alt="GitHub Arcade Stats and Contribution Dungeon" width="100%" />
+<img src="./assets/stats-hud.svg" alt="GitHub Anime Stats and Sakura Contribution Garden" width="100%" />
 
-<br/><br/>
+<!-- DRIFTING SAKURA STREAM -->
+<img src="./assets/sakura-stream.svg" alt="Drifting Sakura Petals" width="100%" />
 
 <!-- FOOTER -->
-<img src="./assets/footer.svg" alt="Game Saved — Thanks for Visiting" width="100%" />
+<img src="./assets/footer.svg" alt="Thanks for Visiting — Anime Lakeside Lanterns" width="100%" />
 
-<sub>All pixel art &amp; stats are auto-generated directly inside this repo by <code>scripts/generate_assets.py</code>.</sub>
+<sub>All animated anime SVG artwork &amp; live GitHub stats are auto-generated directly inside this repo by <code>scripts/generate_assets.py</code>.</sub>
 
 </div>
