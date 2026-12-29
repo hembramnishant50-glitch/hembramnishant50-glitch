@@ -5,7 +5,7 @@
   "followers": 16,
   "following": 4,
   "repos_count": 17,
-  "total_stars": 211,
+  "total_stars": 212,
   "total_forks": 26,
   "total_contributions": 682,
   "total_commits": 652,
@@ -65,7 +65,7 @@
     },
     {
       "name": "omarchy-macchiato-core-theme",
-      "stars": 33,
+      "stars": 34,
       "forks": 5,
       "lang": "Lua",
       "url": "https://github.com/hembramnishant50-glitch/omarchy-macchiato-core-theme",
@@ -575,6 +575,7 @@
     ],
     [
       8,
+      0,
       0
     ]
   ]
